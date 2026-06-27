@@ -1,0 +1,9 @@
+.example-spacer {
+    flex: 1 1 auto;
+}
+
+.user-badge {
+    margin-right: 8px;
+    font-size: 0.875rem;
+    opacity: 0.9;
+}

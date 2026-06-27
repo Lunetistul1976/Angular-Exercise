@@ -1,0 +1,61 @@
+
+<mat-card>
+    
+    <mat-card-header>
+        <h2>New Registerion</h2>
+    </mat-card-header>
+    <form class="example-form" [formGroup]="registerForm" (ngSubmit)="proceedRegister()">
+    <mat-card-content>
+        
+            <div class="input-container"> 
+
+            <mat-form-field class="example-full-width">
+              <mat-label>Username</mat-label>
+              <input matInput placeholder="Enter your username" formControlName="username">
+            </mat-form-field>
+
+            <mat-form-field class="example-full-width">
+              <mat-label>Name</mat-label>
+              <input matInput placeholder="Enter your name" formControlName="name">
+            </mat-form-field>
+
+            <mat-form-field class="example-full-width">
+                <mat-label>Email</mat-label>
+                <input matInput  formControlName="email">
+              </mat-form-field>
+
+              <mat-form-field class="example-full-width">
+                <mat-label>Role</mat-label>
+                <mat-select formControlName="role">
+                    @for (role of roles; track role) {
+                      <mat-option [value]="role.value">{{role.viewValue}}</mat-option>
+                    }
+                  </mat-select>
+              </mat-form-field>
+
+              <mat-radio-group aria-label="Select an option" formControlName="gender">
+                <mat-radio-button value="m" color="primary">Male</mat-radio-button>
+                <mat-radio-button value="f" >Female</mat-radio-button>
+                <mat-radio-button value="o" color="warn">Other</mat-radio-button>
+              </mat-radio-group>
+
+              <section class="example-section">
+                <mat-checkbox class="example-margin" color="primary" formControlName="terms">Agree terms and conditions</mat-checkbox>
+              </section>
+        </div>
+          
+        </mat-card-content>
+        <mat-card-actions>
+
+            <button matButton="elevated" color="primary" type="submit" >
+                Register
+                </button>
+
+                <a matButton="elevated" color="accent"  routerLink="/login">
+                    Login
+                </a>
+
+        </mat-card-actions>
+        </form>
+    </mat-card>
+

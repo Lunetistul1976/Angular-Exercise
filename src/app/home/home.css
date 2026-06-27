@@ -1,0 +1,20 @@
+.active {
+    background-color: green;
+}
+
+.inactive {
+    background-color: red;
+}
+
+.auth-debug-card {
+    margin-bottom: 1rem;
+    background: #f5f5f5;
+}
+
+.auth-debug-card pre {
+    background: #263238;
+    color: #eeffff;
+    padding: 12px;
+    border-radius: 4px;
+    overflow: auto;
+}

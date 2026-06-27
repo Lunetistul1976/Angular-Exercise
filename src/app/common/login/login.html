@@ -1,0 +1,43 @@
+
+<mat-card>
+    
+    <mat-card-header>
+        <h2>Login</h2>
+    </mat-card-header>
+    <form class="example-form" #loginForm="ngForm" (ngSubmit)="proceedLogin(loginForm)">
+    <mat-card-content>
+        
+            <div class="input-container"> 
+            <mat-form-field class="example-full-width">
+              <mat-label>Username</mat-label>
+              <input matInput placeholder="Enter your username" [(ngModel)]="loginData.username" #username="ngModel" name="username" required>
+            </mat-form-field>
+
+            <mat-form-field class="example-full-width">
+              <mat-label>Password</mat-label>
+              <input matInput placeholder="Enter your password" [(ngModel)]="loginData.password" #password="ngModel" name="password" required type="password">
+            </mat-form-field>
+        </div>
+          
+            @if (authStore.loading()) {
+              <p class="status-message">Logging in…</p>
+            }
+            @if (authStore.error()) {
+              <p class="error-message">{{ authStore.error() }}</p>
+            }
+
+        </mat-card-content>
+        <mat-card-actions>
+
+            <button matButton="elevated" color="primary" [disabled]="loginForm.invalid || authStore.loading()" type="submit" >
+                Login
+                </button>
+
+                <a matButton="elevated" color="accent"  routerLink="/register">
+                    New user?
+                </a>
+
+        </mat-card-actions>
+        </form>
+    </mat-card>
+
